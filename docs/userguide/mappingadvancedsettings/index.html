@@ -3359,33 +3359,6 @@
 </tr>
 </tbody>
 </table>
-<h4 id="mail-behavior">添付と送信の動作</h4>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">状況</th>
-<th style="text-align: left;">動作</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">出力ファイルが作成されなかった</td>
-<td style="text-align: left;">出力ファイルを添付せずに送信します。「対象データなし処理」で「直前の出力と同内容なら送信スキップ」がオンの場合、前回も出力がなければ送信しません。</td>
-</tr>
-<tr>
-<td style="text-align: left;">出力ファイルを添付できない、または圧縮パスワードを復号できない</td>
-<td style="text-align: left;">メールを送信しません。圧縮前のファイルを代わりに送ることもありません。</td>
-</tr>
-<tr>
-<td style="text-align: left;">メールの準備や送信に失敗した</td>
-<td style="text-align: left;">転送の結果は変わらず、後続の処理も続きます。転送が成功していた場合、実行履歴のステータスは「警告」になります。メールは自動で再送しません。</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition warning">
-<p class="admonition-title">メールを送り直す場合</p>
-<p>「直前の出力と同内容なら送信スキップ」は、前回の出力内容と比べて判定します。前回のメールが届いていなくても、出力内容が同じなら送信しません。<br>再実行してメールを送り直すときは、同じ出力を再現できることと、データを二重に転送しないことを確認してください。そのうえで、送信スキップを一時的にオフにして再実行し、終わったら元に戻します。差分取得を使うマッピングでは、再実行しても同じデータを取得できない場合があります。</p>
-</div>
 <h4 id="mail-password-visibility">ZIPパスワードの表示</h4>
 <p>圧縮パスワードの横にある「表示」で、入力内容の表示・非表示を切り替えます。初期状態は非表示で、画面を閉じると非表示に戻ります。</p>
 <p><a href="../studioauthentication/">Studio認証</a>が有効な場合は、表示するたびに Studio 認証用のパスワードを入力します。確認画面でキャンセルした場合は、ZIPパスワードを非表示のままにします。</p>

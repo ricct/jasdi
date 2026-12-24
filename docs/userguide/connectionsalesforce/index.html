@@ -1410,7 +1410,7 @@
   <a href="#jwt-pem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        基本設定と JWT（PEM 秘密鍵）
+        基本設定と JWT Bearer Token (Private PEM)
       
     </span>
   </a>
@@ -1421,7 +1421,7 @@
   <a href="#jwt-certificate" class="md-nav__link">
     <span class="md-ellipsis">
       
-        JWT（証明書）
+        JWT Bearer Token (Certificate)
       
     </span>
   </a>
@@ -1432,7 +1432,7 @@
   <a href="#client-credentials" class="md-nav__link">
     <span class="md-ellipsis">
       
-        クライアント認証
+        Client Credentials
       
     </span>
   </a>
@@ -2833,7 +2833,7 @@
   <a href="#jwt-pem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        基本設定と JWT（PEM 秘密鍵）
+        基本設定と JWT Bearer Token (Private PEM)
       
     </span>
   </a>
@@ -2844,7 +2844,7 @@
   <a href="#jwt-certificate" class="md-nav__link">
     <span class="md-ellipsis">
       
-        JWT（証明書）
+        JWT Bearer Token (Certificate)
       
     </span>
   </a>
@@ -2855,7 +2855,7 @@
   <a href="#client-credentials" class="md-nav__link">
     <span class="md-ellipsis">
       
-        クライアント認証
+        Client Credentials
       
     </span>
   </a>
@@ -2883,8 +2883,8 @@
 <h1 id="salesforce">Salesforce コネクション設定</h1>
 <h2 id="_1">概要</h2>
 <p>SDI から Salesforce に接続するための設定です。認証に必要な情報を登録すると、SDI は Salesforce の API を通じてデータの取得・更新を実行できます。</p>
-<p><a href="../connection/">コネクション設定</a>で接続方式に「SaaS」、サービスに「Salesforce」を選択し、「接続」欄を入力します。</p>
-<p>「認証方式」で次の3つから選択します。</p>
+<p><a href="../connection/">コネクション設定</a>でロケーションに「SaaS」、データタイプに「Salesforce」を選択し、「接続」欄を入力します。</p>
+<p>認証方式は「Authentication」で次の3つから選択します。</p>
 <table>
 <thead>
 <tr>
@@ -2894,23 +2894,23 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#jwt-pem">JWT（PEM 秘密鍵）</a></td>
+<td style="text-align: left;"><a href="#jwt-pem">JWT Bearer Token (Private PEM)</a></td>
 <td style="text-align: left;">秘密鍵（PEM）で JWT に署名し、アクセストークンを取得します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#jwt-certificate">JWT（証明書）</a></td>
+<td style="text-align: left;"><a href="#jwt-certificate">JWT Bearer Token (Certificate)</a></td>
 <td style="text-align: left;">証明書ファイル（.pfx / .p12）で JWT に署名し、アクセストークンを取得します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#client-credentials">クライアント認証</a></td>
-<td style="text-align: left;">コンシューマーキーとコンシューマーシークレットで、アプリケーションとしてアクセストークンを取得します。</td>
+<td style="text-align: left;"><a href="#client-credentials">Client Credentials</a></td>
+<td style="text-align: left;">Consumer Key と Consumer Secret で、アプリケーションとしてアクセストークンを取得します。</td>
 </tr>
 </tbody>
 </table>
 <p>どの方式も、事前に Salesforce 側で接続アプリケーション（Connected App）を作成しておく必要があります。</p>
-<h2 id="jwt-pem">基本設定と JWT（PEM 秘密鍵）</h2>
+<h2 id="jwt-pem">基本設定と JWT Bearer Token (Private PEM)</h2>
 <p>秘密鍵（PEM）で JWT に署名し、指定したユーザーとしてアクセストークンを取得します。ユーザーのパスワードを使わないため、サーバー間の連携に向いています。</p>
-<p><img alt="Salesforce コネクション：JWT（PEM 秘密鍵）" src="../img/connection_salesforce1.png" /></p>
+<p><img alt="Salesforce コネクション：JWT Bearer Token (Private PEM)" src="../img/connection_salesforce1.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2922,60 +2922,60 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">接続方式</td>
+<td style="text-align: left;">ロケーション</td>
 <td style="text-align: left;">「SaaS」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">サービス</td>
+<td style="text-align: left;">データタイプ</td>
 <td style="text-align: left;">「Salesforce」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">認証ドメイン</td>
+<td style="text-align: left;">Auth domain</td>
 <td style="text-align: left;">認証に使うドメインを入力します。初期値は <code>login.salesforce.com</code> です。<br>本番環境：<code>login.salesforce.com</code><br>Sandbox：<code>test.salesforce.com</code><br>私のドメイン（My Domain）：組織のログイン用ドメイン。例えば <code>https://MyDomain名.my.salesforce.com</code> の場合は <code>MyDomain名.my.salesforce.com</code> を入力します。<br><code>https://</code> は付けず、ドメイン名だけを入力してください。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">API バージョン</td>
-<td style="text-align: left;">使用する Salesforce API のバージョンを入力します。新規のコネクションの初期値は <code>68.0</code> です。通常は変更不要です。既存のコネクションでは、保存済みのバージョンがそのまま使われます。</td>
+<td style="text-align: left;">API Version</td>
+<td style="text-align: left;">使用する Salesforce API のバージョンを入力します。初期値は <code>61.0</code> です。通常は変更不要です。</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">認証方式</td>
-<td style="text-align: left;">「JWT（PEM 秘密鍵）」を選択します。</td>
+<td style="text-align: left;">Authentication</td>
+<td style="text-align: left;">「JWT Bearer Token (Private PEM)」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">ユーザー名</td>
+<td style="text-align: left;">Username</td>
 <td style="text-align: left;">アクセストークンを取得する Salesforce のユーザー名を入力します。例：<code>user@example.com</code><br>API には、このユーザーの権限（プロファイル、権限セット）の範囲でアクセスします。</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
-<td style="text-align: left;">コンシューマーキー（クライアントID）</td>
+<td style="text-align: left;">Consumer Key (Client ID)</td>
 <td style="text-align: left;">接続アプリケーションのコンシューマー鍵（Client ID）を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
-<td style="text-align: left;">秘密鍵（PEM）</td>
+<td style="text-align: left;">Private key PEM</td>
 <td style="text-align: left;">JWT の署名に使う秘密鍵（PEM 形式）を貼り付けます。接続アプリケーションに登録した証明書と対になる秘密鍵を指定してください。<br>入力した内容は <code>*</code> で隠して表示されます。内容を確認するには「パスワード等を表示する」をオンにします。秘密鍵は暗号化して保存されます。</td>
 </tr>
 <tr>
 <td style="text-align: left;">9</td>
 <td style="text-align: left;">鍵を貼り付け</td>
-<td style="text-align: left;">クリップボードの内容で「秘密鍵（PEM）」の内容を置き換えます。</td>
+<td style="text-align: left;">クリップボードの内容で「Private key PEM」の内容を置き換えます。</td>
 </tr>
 <tr>
 <td style="text-align: left;">10</td>
-<td style="text-align: left;">パスフレーズ</td>
+<td style="text-align: left;">Passphrase</td>
 <td style="text-align: left;">秘密鍵にパスフレーズを設定している場合に入力します。パスフレーズがない場合は空欄にします。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="jwt-certificate">JWT（証明書）</h2>
+<h2 id="jwt-certificate">JWT Bearer Token (Certificate)</h2>
 <p>証明書ファイルで JWT に署名し、指定したユーザーとしてアクセストークンを取得します。ユーザーのパスワードを使わないため、サーバー間の連携に向いています。</p>
-<p>「認証ドメイン」「API バージョン」は <a href="#jwt-pem">JWT（PEM 秘密鍵）</a> と同じです。</p>
-<p><img alt="Salesforce コネクション：JWT（証明書）" src="../img/connection_salesforce3.png" /></p>
+<p>「Auth domain」「API Version」は <a href="#jwt-pem">JWT Bearer Token (Private PEM)</a> と同じです。</p>
+<p><img alt="Salesforce コネクション：JWT Bearer Token (Certificate)" src="../img/connection_salesforce3.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2987,35 +2987,35 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">認証方式</td>
-<td style="text-align: left;">「JWT（証明書）」を選択します。</td>
+<td style="text-align: left;">Authentication</td>
+<td style="text-align: left;">「JWT Bearer Token (Certificate)」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">ユーザー名</td>
+<td style="text-align: left;">Username</td>
 <td style="text-align: left;">アクセストークンを取得する Salesforce のユーザー名を入力します。例：<code>user@example.com</code><br>API には、このユーザーの権限（プロファイル、権限セット）の範囲でアクセスします。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">コンシューマーキー（クライアントID）</td>
+<td style="text-align: left;">Consumer Key (Client ID)</td>
 <td style="text-align: left;">接続アプリケーションのコンシューマー鍵（Client ID）を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">証明書ファイル（.pfx / .p12 / .crt）</td>
+<td style="text-align: left;">Certificate file (.pfx / .p12 / .crt)</td>
 <td style="text-align: left;">JWT の署名に使う証明書ファイルを指定します。「...」をクリックすると、ファイルを選択できます。<br>秘密鍵を含む .pfx / .p12 ファイルを指定してください。.crt ファイルは公開鍵だけで秘密鍵を含まないため、署名には使えません。<br>接続アプリケーションには、対応する証明書を登録しておく必要があります。</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">証明書のパスワード（.pfx / .p12）</td>
+<td style="text-align: left;">Certificate password (for .pfx/.p12)</td>
 <td style="text-align: left;">.pfx / .p12 ファイルのパスワードを入力します。パスワードがない場合は空欄にします。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="client-credentials">クライアント認証</h2>
+<h2 id="client-credentials">Client Credentials</h2>
 <p>ユーザーではなくアプリケーションとしてアクセストークンを取得し、Salesforce API にアクセスします。Salesforce 側の接続アプリケーションで、クライアントログイン情報フロー（Client Credentials Flow）を有効にし、実行ユーザーを設定しておく必要があります。</p>
-<p>「認証ドメイン」「API バージョン」は <a href="#jwt-pem">JWT（PEM 秘密鍵）</a> と同じです。「クライアント認証」では、認証ドメインに私のドメイン（My Domain）を指定してください。</p>
-<p><img alt="Salesforce コネクション：クライアント認証" src="../img/connection_salesforce4.png" /></p>
+<p>「Auth domain」「API Version」は <a href="#jwt-pem">JWT Bearer Token (Private PEM)</a> と同じです。Client Credentials では、Auth domain に私のドメイン（My Domain）を指定してください。</p>
+<p><img alt="Salesforce コネクション：Client Credentials" src="../img/connection_salesforce4.png" /></p>
 <table>
 <thead>
 <tr>
@@ -3027,17 +3027,17 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">認証方式</td>
-<td style="text-align: left;">「クライアント認証」を選択します。</td>
+<td style="text-align: left;">Authentication</td>
+<td style="text-align: left;">「Client Credentials」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">コンシューマーキー（クライアントID）</td>
+<td style="text-align: left;">Consumer Key (Client ID)</td>
 <td style="text-align: left;">接続アプリケーションのコンシューマー鍵（Client ID）を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">コンシューマーシークレット</td>
+<td style="text-align: left;">Consumer secret</td>
 <td style="text-align: left;">接続アプリケーションのコンシューマーの秘密（Client Secret）を入力します。</td>
 </tr>
 </tbody>
