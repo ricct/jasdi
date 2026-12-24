@@ -2252,6 +2252,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        認証情報の暗号方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2948,6 +2959,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        認証情報の暗号方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3204,7 +3226,7 @@
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>CLI から子テナントを操作する場合は、テナントを指定します。詳細は<a href="../sdicli/#tenant">SDI コマンドライン・インタフェース（CLI）</a>を参照してください。</p>
+<p>CLI で子テナントのマッピングを実行する場合は、テナントを指定します。詳細は<a href="../sdicli/#tenant">SDI コマンドライン・インタフェース（CLI）</a>を参照してください。</p>
 </div>
 <h2 id="managementkeys">機密データ暗号化</h2>
 <table>
@@ -3229,6 +3251,31 @@
 </tbody>
 </table>
 <p>顧客管理キーは16～128文字で、大文字と小文字を区別します。キーは後から画面で参照できないため、生成・入力時にコピーし、組織の保管方法に従って保管してください。</p>
+<h3 id="encryption">認証情報の暗号方式</h3>
+<p>コネクションやメール設定などのパスワード・認証情報は、暗号化して保存します。暗号方式は設定フォルダーごとに決まります。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">設定フォルダーを作成したバージョン</th>
+<th style="text-align: left;">暗号方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ver 26.12.20 以降</td>
+<td style="text-align: left;">AES-256-GCM</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ver 26.12.17 以前</td>
+<td style="text-align: left;">従来の暗号方式。バージョンアップ後もそのまま使えます。新しく追加するコネクションにも、同じ方式を使います。</td>
+</tr>
+</tbody>
+</table>
+<p>バージョンアップや管理キーの変更では、暗号方式は変わりません。</p>
+<div class="admonition warning">
+<p class="admonition-title">旧バージョンとの共有</p>
+<p>Ver 26.12.20 以降で新しく作成した設定フォルダーは、Ver 26.12.17 以前の SDI では使用できません。複数のマシンで共有する場合は、すべてのマシンの Studio・Worker・CLI を更新してから、設定フォルダーを作成してください。<br>旧バージョンで開いて「設定の識別情報の暗号化形式が不正、または未対応です。」と表示された場合は、SDI を更新してから開き直してください。</p>
+</div>
 <h3 id="_2">顧客管理キーの設定・変更</h3>
 <p>「キー変更…」を押すと「資格情報の保護」画面が開きます。</p>
 <p><img alt="資格情報の保護画面" src="../img/managementkey.png" /></p>
@@ -3269,7 +3316,7 @@
 <tr>
 <td style="text-align: left;">6</td>
 <td style="text-align: left;">生成</td>
-<td style="text-align: left;">キーを自動生成し、新しいキーと確認入力に設定します。</td>
+<td style="text-align: left;">キー（44文字）を自動生成し、新しいキーと確認入力に設定します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
