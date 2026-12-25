@@ -1186,7 +1186,7 @@
   <a href="#sql-server-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SQL Server 認証
+        SQL Server Authentication
       
     </span>
   </a>
@@ -1197,7 +1197,7 @@
   <a href="#windows-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Windows 認証
+        Windows Authentication
       
     </span>
   </a>
@@ -1208,7 +1208,7 @@
   <a href="#sql-server-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        接続文字列
+        SQL Server Connection String
       
     </span>
   </a>
@@ -2833,7 +2833,7 @@
   <a href="#sql-server-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SQL Server 認証
+        SQL Server Authentication
       
     </span>
   </a>
@@ -2844,7 +2844,7 @@
   <a href="#windows-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Windows 認証
+        Windows Authentication
       
     </span>
   </a>
@@ -2855,7 +2855,7 @@
   <a href="#sql-server-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        接続文字列
+        SQL Server Connection String
       
     </span>
   </a>
@@ -2882,32 +2882,32 @@
 <!-- V26.12 -->
 <h1 id="sql-server-azure-synapse">SQL Server / Azure Synapse コネクション設定</h1>
 <h2 id="_1">概要</h2>
-<p>SQL Server または Azure Synapse に直接接続するには、<a href="../connection/">コネクション設定</a>で接続方式に「直接接続」、データベースの種類に「SQL Server」を選択し、「接続」欄を入力します。</p>
-<p>「接続方法」で次の3つから選択します。</p>
+<p>SQL Server または Azure Synapse に直接接続するには、<a href="../connection/">コネクション設定</a>でロケーションに「ダイレクト接続」、データタイプに「SQLServer」を選択し、「接続」欄を入力します。</p>
+<p>接続方法は「Connection Type」で次の3つから選択します。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">接続方法</th>
+<th style="text-align: left;">Connection Type</th>
 <th style="text-align: left;">説明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#sql-server-authentication">SQL Server 認証</a></td>
+<td style="text-align: left;"><a href="#sql-server-authentication">SQL Server Authentication</a></td>
 <td style="text-align: left;">SQL Server のユーザー ID とパスワードで接続します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#windows-authentication">Windows 認証</a></td>
+<td style="text-align: left;"><a href="#windows-authentication">Windows Authentication</a></td>
 <td style="text-align: left;">Windows の資格情報で接続します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#sql-server-connection-string">接続文字列</a></td>
+<td style="text-align: left;"><a href="#sql-server-connection-string">SQL Server Connection String</a></td>
 <td style="text-align: left;">接続文字列を直接入力して接続します。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="sql-server-authentication">SQL Server 認証</h2>
-<p><img alt="SQL Server コネクション：SQL Server 認証" src="../img/connection_sqlserver_sqlauth.png" /></p>
+<h2 id="sql-server-authentication">SQL Server Authentication</h2>
+<p><img alt="SQL Server コネクション：SQL Server Authentication" src="../img/connection_sqlserver_sqlauth.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2919,44 +2919,44 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">ユーザーID</td>
+<td style="text-align: left;">User ID</td>
 <td style="text-align: left;">SQL Server にログインするユーザー ID を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">パスワード</td>
+<td style="text-align: left;">Password</td>
 <td style="text-align: left;">SQL Server にログインするパスワードを入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">接続方法</td>
-<td style="text-align: left;">「SQL Server 認証」を選択します。</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">「SQL Server Authentication」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">ホスト</td>
+<td style="text-align: left;">SQL Server Host</td>
 <td style="text-align: left;">SQL Server のホスト名を入力します。名前付きインスタンスやポート番号を指定する場合は、<code>ホスト名\インスタンス名</code> や <code>ホスト名,ポート番号</code> の形式で入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">データベース名</td>
+<td style="text-align: left;">Database</td>
 <td style="text-align: left;">接続するデータベース名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">既定のスキーマ</td>
+<td style="text-align: left;">Default Schema</td>
 <td style="text-align: left;">省略可。指定すると、マッピング設定でこのスキーマのテーブルとビューを一覧に表示します。空欄の場合は、アクセスできるすべてのテーブルとビューを表示します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
-<td style="text-align: left;">トランザクションを使用</td>
+<td style="text-align: left;">Enable Transactions</td>
 <td style="text-align: left;">トランザクション制御を有効にするかを指定します。<br>ON：接続ごとにトランザクションが有効になり、処理は同一トランザクション内で実行されます。<br>OFF：各処理は自動的に確定（オートコミット）されます。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="windows-authentication">Windows 認証</h2>
-<p>Windows 認証（統合セキュリティ）で接続する方法です。「ユーザーID」「パスワード」の入力欄は表示されません。</p>
-<p><img alt="SQL Server コネクション：Windows 認証" src="../img/connection_sqlserver_windowsauth.png" /></p>
+<h2 id="windows-authentication">Windows Authentication</h2>
+<p>Windows 認証（統合セキュリティ）で接続する方法です。「User ID」「Password」の入力欄は表示されません。</p>
+<p><img alt="SQL Server コネクション：Windows Authentication" src="../img/connection_sqlserver_windowsauth.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2968,17 +2968,17 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">接続方法</td>
-<td style="text-align: left;">「Windows 認証」を選択します。</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">「Windows Authentication」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">ホスト</td>
+<td style="text-align: left;">SQL Server Host</td>
 <td style="text-align: left;">SQL Server のホスト名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">データベース名</td>
+<td style="text-align: left;">Database</td>
 <td style="text-align: left;">接続するデータベース名を入力します。</td>
 </tr>
 </tbody>
@@ -2987,10 +2987,10 @@
 <p class="admonition-title">Note</p>
 <p>接続には、処理を実行しているプロセスの Windows アカウントが使われます。Studio での接続テストは Studio を起動したユーザー、マッピングの実行はワーカーエージェントの Windows サービスを実行しているアカウントです。両方のアカウントに SQL Server へのアクセス権を付与してください。</p>
 </div>
-<p>「既定のスキーマ」「トランザクションを使用」は <a href="#sql-server-authentication">SQL Server 認証</a> と同じです。</p>
-<h2 id="sql-server-connection-string">接続文字列</h2>
+<p>「Default Schema」「Enable Transactions」は <a href="#sql-server-authentication">SQL Server Authentication</a> と同じです。</p>
+<h2 id="sql-server-connection-string">SQL Server Connection String</h2>
 <p>SDI は System.Data.SqlClient を使用して SQL Server に接続します。SqlConnection の接続文字列を直接入力して接続する方法です。</p>
-<p><img alt="SQL Server コネクション：接続文字列" src="../img/connection_sqlserver_connectionstring.png" /></p>
+<p><img alt="SQL Server コネクション：SQL Server Connection String" src="../img/connection_sqlserver_connectionstring.png" /></p>
 <table>
 <thead>
 <tr>
@@ -3002,21 +3002,21 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">接続方法</td>
-<td style="text-align: left;">「接続文字列」を選択します。</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">「SQL Server Connection String」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">接続文字列</td>
+<td style="text-align: left;">SQL Server Connection String</td>
 <td style="text-align: left;">接続文字列を入力します。入力欄に記入例（<code>Data Source=mssqlhost;Initial Catalog=sample;</code>）が表示されます。</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>ユーザー ID とパスワードは接続文字列に含めず、「ユーザーID」「パスワード」に入力してください。SDI は入力した接続文字列の後ろに、ユーザー ID とパスワードを付け加えて接続します。そのため、接続文字列の末尾は半角セミコロン（;）で終えてください。</p>
+<p>ユーザー ID とパスワードは接続文字列に含めず、「User ID」「Password」に入力してください。SDI は入力した接続文字列の後ろに、ユーザー ID とパスワードを付け加えて接続します。そのため、接続文字列の末尾は半角セミコロン（;）で終えてください。</p>
 </div>
-<p>「既定のスキーマ」「トランザクションを使用」は <a href="#sql-server-authentication">SQL Server 認証</a> と同じです。</p>
+<p>「Default Schema」「Enable Transactions」は <a href="#sql-server-authentication">SQL Server Authentication</a> と同じです。</p>
 
 
 

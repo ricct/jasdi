@@ -3016,7 +3016,7 @@
 </tr>
 </tbody>
 </table>
-<p>エクスポートしたファイルには、パスワード・接続文字列・API キー・トークンなどの認証情報は含まれません。コネクション設定に保存した Oracle のウォレット（「SDI に暗号化保存」）、SFTP の秘密鍵の内容とパスフレーズ、AWS S3・OCI Object Storage・Google Cloud Storage の認証情報の内容（「内容を入力」）も含まれません。Web API 入力マッピングの要求ヘッダーは名前だけを残し、値は <code>Accept</code>・<code>Content-Type</code>・<code>Accept-Language</code>・<code>Accept-Encoding</code> 以外を空にします。エクスポートは設定を変更しないため、エージェントを停止する必要はありません。</p>
+<p>エクスポートしたファイルには、パスワード・接続文字列・API キー・トークンなどの認証情報は含まれません。Web API 入力マッピングの要求ヘッダーは名前だけを残し、値は <code>Accept</code>・<code>Content-Type</code>・<code>Accept-Language</code>・<code>Accept-Encoding</code> 以外を空にします。エクスポートは設定を変更しないため、エージェントを停止する必要はありません。</p>
 <p>読み込めない設定があるとエクスポートは中止され、メッセージに環境・対象の設定（種類と名前）・原因が表示されます。対象の設定を修正してから、もう一度エクスポートしてください。</p>
 <h2 id="import">設定のインポート</h2>
 <p>「設定のインポート」で <code>.sdipackage</code> ファイルを選ぶと、取り込み先の設定と比較した結果が表示されます。内容を確認して、適用する設定を選びます。</p>
@@ -3142,41 +3142,6 @@
 <p><strong>インポート完了後</strong></p>
 <p>完了画面には、取り込み先と取り込んだ件数を表示します。適用前に自動バックアップを作成した場合は、その下に「インポート前のバックアップ保存先」とフルパスを表示します。</p>
 <p>パスワードや接続文字列など、入力が必要な項目がある場合は「要対応」の一覧が表示されます。「編集」から各設定を開いて入力してください。入力するまで、その設定を使う処理は失敗する場合があります。</p>
-<p>次の方法で保存したコネクションを新しく取り込んだ場合は、認証情報の再入力が必要です。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">コネクション</th>
-<th style="text-align: left;">再入力する項目</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Oracle：クラウドウォレットの「SDI に暗号化保存」</td>
-<td style="text-align: left;">ウォレット ZIP</td>
-</tr>
-<tr>
-<td style="text-align: left;">SFTP：秘密鍵の「内容を入力」</td>
-<td style="text-align: left;">秘密鍵の内容、パスフレーズ（設定していた場合）</td>
-</tr>
-<tr>
-<td style="text-align: left;">AWS S3：「内容を入力」</td>
-<td style="text-align: left;">認証情報の内容</td>
-</tr>
-<tr>
-<td style="text-align: left;">OCI Object Storage：「内容を入力」</td>
-<td style="text-align: left;">設定ファイルの内容、秘密鍵（PEM）</td>
-</tr>
-<tr>
-<td style="text-align: left;">Google Cloud Storage：「内容を入力」</td>
-<td style="text-align: left;">サービスアカウント JSON</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>クラウドウォレットの「ZIP ファイル参照」「SDI に暗号化保存」と、「内容を入力」で保存したコネクションを取り込む場合は、取り込み先の SDI も Ver 26.12.20 以降にしてください。</p>
-</div>
 <p>入力が必要なコネクションには、Studio を再起動した後もコネクション一覧に警告が表示されます。名前にマウスを合わせると必要な入力項目を確認できます。入力して保存すると警告は消えます。</p>
 <h2 id="backup">バックアップを作成</h2>
 <p><img alt="バックアップを作成" src="../img/settings_backup.png" /></p>

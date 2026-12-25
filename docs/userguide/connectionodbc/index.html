@@ -1298,7 +1298,7 @@
   <a href="#basic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        基本
+        Basic
       
     </span>
   </a>
@@ -1309,18 +1309,7 @@
   <a href="#odbc-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        接続文字列
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bigquery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        BigQuery に接続する場合
+        ODBC Connection String
       
     </span>
   </a>
@@ -2833,7 +2822,7 @@
   <a href="#basic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        基本
+        Basic
       
     </span>
   </a>
@@ -2844,18 +2833,7 @@
   <a href="#odbc-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        接続文字列
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bigquery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        BigQuery に接続する場合
+        ODBC Connection String
       
     </span>
   </a>
@@ -2882,22 +2860,22 @@
 <!-- V26.12 -->
 <h1 id="odbc">ODBC コネクション設定</h1>
 <h2 id="_1">概要</h2>
-<p>ODBC 経由でデータベースに接続するには、<a href="../connection/">コネクション設定</a>で接続方式に「直接接続」、データベースの種類に「ODBC」を選択し、「接続」欄を入力します。</p>
-<p>「接続方法」で次の2つから選択します。</p>
+<p>ODBC 経由でデータベースに接続するには、<a href="../connection/">コネクション設定</a>でロケーションに「ダイレクト接続」、データタイプに「ODBC」を選択し、「接続」欄を入力します。</p>
+<p>接続方法は「Connection Type」で次の2つから選択します。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">接続方法</th>
+<th style="text-align: left;">Connection Type</th>
 <th style="text-align: left;">説明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#basic">基本</a></td>
+<td style="text-align: left;"><a href="#basic">Basic</a></td>
 <td style="text-align: left;">ODBC データソース名（DSN）を指定して接続します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#odbc-connection-string">接続文字列</a></td>
+<td style="text-align: left;"><a href="#odbc-connection-string">ODBC Connection String</a></td>
 <td style="text-align: left;">接続文字列を直接入力して接続します。</td>
 </tr>
 </tbody>
@@ -2906,8 +2884,8 @@
 <p class="admonition-title">64ビットのみ対応</p>
 <p>SDI は 64 ビットアプリケーションです。ODBC ドライバと DSN は 64 ビット版を使用してください。32 ビットのドライバや DSN は使用できません。DSN は、Studio とワーカーエージェントを実行するすべてのマシンに作成してください。</p>
 </div>
-<h2 id="basic">基本</h2>
-<p><img alt="ODBC コネクション：基本" src="../img/connection_odbc_basic.png" /></p>
+<h2 id="basic">Basic</h2>
+<p><img alt="ODBC コネクション：Basic" src="../img/connection_odbc_basic.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2919,18 +2897,18 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">ユーザーID</td>
+<td style="text-align: left;">User ID</td>
 <td style="text-align: left;">データベースにログインするユーザー名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">パスワード</td>
+<td style="text-align: left;">Password</td>
 <td style="text-align: left;">データベースにログインするパスワードを入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">接続方法</td>
-<td style="text-align: left;">「基本」を選択します。</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">「Basic」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
@@ -2939,19 +2917,19 @@
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">既定のスキーマ</td>
+<td style="text-align: left;">Default Schema</td>
 <td style="text-align: left;">省略可。指定すると、マッピング設定でこのスキーマのテーブルとビューを一覧に表示します。空欄の場合は、アクセスできるすべてのテーブルとビューを表示します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">トランザクションを使用</td>
+<td style="text-align: left;">Enable Transactions</td>
 <td style="text-align: left;">トランザクション制御を有効にするかを指定します。<br>ON：接続ごとにトランザクションが有効になり、処理は同一トランザクション内で実行されます。<br>OFF：各処理は自動的に確定（オートコミット）されます。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="odbc-connection-string">接続文字列</h2>
+<h2 id="odbc-connection-string">ODBC Connection String</h2>
 <p>SDI は <a href="https://learn.microsoft.com/ja-jp/dotnet/api/system.data.odbc" target="_blank">System.Data.Odbc</a> を使用して ODBC 経由でデータベースに接続します。OdbcConnection の接続文字列を直接入力して接続する方法です。</p>
-<p><img alt="ODBC コネクション：接続文字列" src="../img/connection_odbc_connectionstring.png" /></p>
+<p><img alt="ODBC コネクション：ODBC Connection String" src="../img/connection_odbc_connectionstring.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2963,57 +2941,21 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">接続方法</td>
-<td style="text-align: left;">「接続文字列」を選択します。</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">「ODBC Connection String」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">接続文字列</td>
+<td style="text-align: left;">ODBC Connection String</td>
 <td style="text-align: left;">接続文字列を入力します。入力欄に記入例（<code>DSN=DSNNAME;</code>）が表示されます。<br>参考資料：<a href="https://learn.microsoft.com/ja-jp/dotnet/api/system.data.odbc.odbcconnection.connectionstring" target="_blank">OdbcConnection.ConnectionString プロパティ</a></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>ユーザー名とパスワードは接続文字列に含めず、「ユーザーID」「パスワード」に入力してください。SDI は入力した接続文字列の前に、ユーザー名とパスワード（<code>UID</code>、<code>PWD</code>）を付け加えて接続します。</p>
+<p>ユーザー名とパスワードは接続文字列に含めず、「User ID」「Password」に入力してください。SDI は入力した接続文字列の前に、ユーザー名とパスワード（<code>UID</code>、<code>PWD</code>）を付け加えて接続します。</p>
 </div>
-<p>「ユーザーID」「パスワード」「既定のスキーマ」「トランザクションを使用」は <a href="#basic">基本</a> と同じです。</p>
-<h2 id="bigquery">BigQuery に接続する場合</h2>
-<p>BigQuery には、Google が提供する <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery" target="_blank">ODBC Driver for BigQuery</a>（64 ビット版）を使用して接続します。</p>
-<ol>
-<li>Studio とワーカーエージェントを実行するすべてのマシンで、同じ名前のシステム DSN を作成します。</li>
-<li>サービスアカウントで認証する場合は、DSN の認証方式に「Service Authentication」を選択し、「Key File Path」にサービスアカウントキー（JSON ファイル）を指定します。キーファイルは、Studio を使う OS ユーザーとワーカーエージェントのサービスアカウントの両方が読み取れる場所に置いてください。</li>
-<li>DSN の「Catalog」に、クエリの実行と課金に使うプロジェクト ID を指定します。</li>
-<li>コネクション設定の「DSN」に、作成した DSN の名前を入力します。</li>
-</ol>
-<p>サービスアカウントには、次の権限を付与してください。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">対象</th>
-<th style="text-align: left;">ロール</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">「Catalog」に指定したプロジェクト</td>
-<td style="text-align: left;">BigQuery Job User</td>
-</tr>
-<tr>
-<td style="text-align: left;">読み取るデータセット</td>
-<td style="text-align: left;">BigQuery Data Viewer</td>
-</tr>
-</tbody>
-</table>
-<p>別のプロジェクトのテーブルは、SQL で <code>project_id.dataset.table</code> の形式で指定します。</p>
-<div class="admonition warning">
-<p class="admonition-title">トランザクションの設定</p>
-<p>BigQuery でトランザクションや一時テーブルを使うには、セッションが必要です。「トランザクションを使用」をオフにするか、DSN でセッションを有効にしてください。</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>DSN の設定画面に表示されるプロジェクトが Google Cloud コンソールと異なる場合は、キーファイルの <code>client_email</code> に記載されたサービスアカウントに、対象プロジェクトの権限があるか確認してください。</p>
-</div>
+<p>「User ID」「Password」「Default Schema」「Enable Transactions」は <a href="#basic">Basic</a> と同じです。</p>
 
 
 

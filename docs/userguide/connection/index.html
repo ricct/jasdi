@@ -2882,7 +2882,7 @@
 <!-- V26.12 -->
 <h1 id="_1">コネクション設定</h1>
 <h2 id="_2">概要</h2>
-<p>「接続設定」画面では、データベース（Oracle、SQL Server、MySQL、PostgreSQL など）、ファイル（CSV、Excel、JSON、XML）、Web サービス / API、Salesforce への接続を設定します。</p>
+<p>コネクション設定画面では、データベース（Oracle、SQL Server、MySQL、PostgreSQL など）、ファイル（CSV、Excel、JSON、XML）、Web Service/API、Salesforce への接続を設定します。</p>
 <p>ホーム画面の「コネクション」タブで「新規コネクション」をクリックするか、一覧の編集アイコンをクリックすると開きます。</p>
 <h2 id="_3">画面構成</h2>
 <p><img alt="コネクション設定画面の構成" src="../img/connection_overview.png" /></p>
@@ -2898,12 +2898,12 @@
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">基本情報</td>
-<td style="text-align: left;">接続名、接続方式、データベースの種類などを設定します。</td>
+<td style="text-align: left;">コネクション名、ロケーション、データタイプなどを設定します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">接続</td>
-<td style="text-align: left;">選択した種類の接続情報を入力します。内容は種類ごとに異なります。</td>
+<td style="text-align: left;">選択したデータタイプの接続情報を入力します。内容はデータタイプごとに異なります。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
@@ -2929,7 +2929,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">接続名</td>
+<td style="text-align: left;">コネクション名</td>
 <td style="text-align: left;">コネクションを識別する名前を入力します。必須です。</td>
 </tr>
 <tr>
@@ -2949,68 +2949,61 @@
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">接続方式</td>
-<td style="text-align: left;">接続先への接続方式を選択します（下表参照）。</td>
+<td style="text-align: left;">ロケーション</td>
+<td style="text-align: left;">接続先の種類を選択します（下表参照）。</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">データベースの種類／ファイル形式／種類／サービス</td>
-<td style="text-align: left;">接続先の種類を選択します。項目名と選択できる値は、接続方式によって変わります（下表参照）。選択すると「接続」欄が表示されます。</td>
+<td style="text-align: left;">データタイプ</td>
+<td style="text-align: left;">データベースの種類またはファイル形式を選択します。選択できる値はロケーションによって変わります。選択すると「接続」欄が表示されます。</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
 <td style="text-align: left;">パスワード等を表示する</td>
-<td style="text-align: left;">この画面のパスワード、API キー、秘密鍵などの表示・非表示を切り替えます（<a href="#passwordvisibility">パスワード等の表示切替</a>参照）。</td>
+<td style="text-align: left;">この画面のパスワードや API キーの表示・非表示を切り替えます（<a href="#passwordvisibility">パスワード等の表示切替</a>参照）。</td>
 </tr>
 </tbody>
 </table>
-<p>接続方式ごとの項目名と、選択できる値は次のとおりです。</p>
+<p>ロケーションと、選択できるデータタイプは次のとおりです。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">接続方式</th>
-<th style="text-align: left;">項目名</th>
-<th style="text-align: left;">選択できる値</th>
+<th style="text-align: left;">ロケーション</th>
+<th style="text-align: left;">データタイプ</th>
 <th style="text-align: left;">詳細</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">直接接続</td>
-<td style="text-align: left;">データベースの種類</td>
-<td style="text-align: left;">Oracle、SQL Server、MySQL、PostgreSQL、DB2、ODBC</td>
+<td style="text-align: left;">ダイレクト接続</td>
+<td style="text-align: left;">Oracle、SQLServer、MySQL、PostgreSQL、DB2、ODBC</td>
 <td style="text-align: left;"><a href="../connectionoracle/">Oracle</a>、<a href="../connectionsqlserver/">SQL Server</a>、<a href="../connectionmysql/">MySQL</a>、<a href="../connectionpostgre/">PostgreSQL</a>、<a href="../connectiondb2/">DB2</a>、<a href="../connectionodbc/">ODBC</a></td>
 </tr>
 <tr>
 <td style="text-align: left;">ファイル</td>
-<td style="text-align: left;">ファイル形式</td>
 <td style="text-align: left;">CSV、Excel、JSON、XML</td>
 <td style="text-align: left;"><a href="../connectionfile/">ファイル</a></td>
 </tr>
 <tr>
-<td style="text-align: left;">Web サービス / API</td>
-<td style="text-align: left;">種類</td>
+<td style="text-align: left;">Web Service/API</td>
 <td style="text-align: left;">CSV、Excel、JSON、XML、OData</td>
 <td style="text-align: left;"><a href="../connectionwebserviceapi/">WEB Service/API/OData</a></td>
 </tr>
 <tr>
-<td style="text-align: left;">リモート DB（SDI Gateway Service 経由）</td>
-<td style="text-align: left;">データベースの種類</td>
-<td style="text-align: left;">Oracle、SQL Server、MySQL、PostgreSQL</td>
+<td style="text-align: left;">リモートデータベース（SDI Gateway Service 経由）</td>
+<td style="text-align: left;">Oracle、SQLServer、MySQL、PostgreSQL</td>
 <td style="text-align: left;"><a href="../connectionsdiservice/">リモートデータベース</a></td>
 </tr>
 <tr>
 <td style="text-align: left;">SaaS</td>
-<td style="text-align: left;">サービス</td>
 <td style="text-align: left;">Salesforce</td>
 <td style="text-align: left;"><a href="../connectionsalesforce/">Salesforce</a></td>
 </tr>
 </tbody>
 </table>
 <h2 id="passwordvisibility">パスワード等の表示切替</h2>
-<p>「パスワード等を表示する」で、この画面のパスワード・API キー・秘密鍵などの表示と非表示を切り替えます。初期状態は非表示です。表示状態は保存されず、画面を開き直すと非表示に戻ります。</p>
+<p>「パスワード等を表示する」で、この画面のパスワード・API キーなどの表示と非表示を切り替えます。初期状態は非表示です。表示状態は保存されず、画面を開き直すと非表示に戻ります。</p>
 <p><a href="../studioauthentication/">Studio起動時のパスワード認証</a>が有効な場合は、表示するたびに認証用パスワードの入力を求めます。確認画面でキャンセルした場合は、非表示のままです。</p>
-<p>保存済みの認証情報を復号できない場合は、入力欄が空で表示されます。コネクション名・説明・グループだけを変更して保存した場合、保存済みの認証情報はそのまま保持されます。</p>
 <p>同じ切替はメール設定にもあります。マッピングの添付 ZIP ファイルについては、<a href="../mappingadvancedsettings/#mail-password-visibility">ZIPパスワードの表示</a>を参照してください。入力値を確認した後は、非表示に戻してから画面共有やキャプチャを行ってください。</p>
 
 

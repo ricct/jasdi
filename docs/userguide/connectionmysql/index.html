@@ -1214,7 +1214,7 @@
   <a href="#standard" class="md-nav__link">
     <span class="md-ellipsis">
       
-        標準（TCP/IP）
+        Standard(TCP/IP)
       
     </span>
   </a>
@@ -1225,7 +1225,7 @@
   <a href="#mysql-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        接続文字列
+        MySQL Connection String
       
     </span>
   </a>
@@ -2822,7 +2822,7 @@
   <a href="#standard" class="md-nav__link">
     <span class="md-ellipsis">
       
-        標準（TCP/IP）
+        Standard(TCP/IP)
       
     </span>
   </a>
@@ -2833,7 +2833,7 @@
   <a href="#mysql-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        接続文字列
+        MySQL Connection String
       
     </span>
   </a>
@@ -2860,28 +2860,28 @@
 <!-- V26.12 -->
 <h1 id="mysql">MySQL コネクション設定</h1>
 <h2 id="_1">概要</h2>
-<p>MySQL に直接接続するには、<a href="../connection/">コネクション設定</a>で接続方式に「直接接続」、データベースの種類に「MySQL」を選択し、「接続」欄を入力します。</p>
-<p>「接続方法」で次の2つから選択します。</p>
+<p>MySQL に直接接続するには、<a href="../connection/">コネクション設定</a>でロケーションに「ダイレクト接続」、データタイプに「MySQL」を選択し、「接続」欄を入力します。</p>
+<p>接続方法は「Connection Type」で次の2つから選択します。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">接続方法</th>
+<th style="text-align: left;">Connection Type</th>
 <th style="text-align: left;">説明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#standard">標準（TCP/IP）</a></td>
+<td style="text-align: left;"><a href="#standard">Standard(TCP/IP)</a></td>
 <td style="text-align: left;">ホスト名、ポート番号、データベース名を指定して接続します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#mysql-connection-string">接続文字列</a></td>
+<td style="text-align: left;"><a href="#mysql-connection-string">MySQL Connection String</a></td>
 <td style="text-align: left;">接続文字列を直接入力して接続します。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="standard">標準（TCP/IP）</h2>
-<p><img alt="MySQL コネクション：標準（TCP/IP）" src="../img/connection_mysql_standard.png" /></p>
+<h2 id="standard">Standard(TCP/IP)</h2>
+<p><img alt="MySQL コネクション：Standard(TCP/IP)" src="../img/connection_mysql_standard.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2893,49 +2893,49 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">ユーザーID</td>
+<td style="text-align: left;">User ID</td>
 <td style="text-align: left;">MySQL にログインするユーザー名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">パスワード</td>
+<td style="text-align: left;">Password</td>
 <td style="text-align: left;">MySQL にログインするパスワードを入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">接続方法</td>
-<td style="text-align: left;">「標準（TCP/IP）」を選択します。</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">「Standard(TCP/IP)」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">ホスト</td>
+<td style="text-align: left;">MySQL Host</td>
 <td style="text-align: left;">MySQL サーバーのホスト名または IP アドレスを入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">ポート番号</td>
+<td style="text-align: left;">MySQL Port</td>
 <td style="text-align: left;">MySQL のポート番号を入力します。初期値は <code>3306</code> です。</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">データベース名</td>
+<td style="text-align: left;">Database</td>
 <td style="text-align: left;">接続するデータベース名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
-<td style="text-align: left;">既定のスキーマ</td>
+<td style="text-align: left;">Default Schema</td>
 <td style="text-align: left;">省略可。指定すると、マッピング設定でこのスキーマのテーブルとビューを一覧に表示します。空欄の場合は、アクセスできるすべてのテーブルとビューを表示します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
-<td style="text-align: left;">トランザクションを使用</td>
+<td style="text-align: left;">Enable Transactions</td>
 <td style="text-align: left;">トランザクション制御を有効にするかを指定します。<br>ON：接続ごとにトランザクションが有効になり、処理は同一トランザクション内で実行されます。<br>OFF：各処理は自動的に確定（オートコミット）されます。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="mysql-connection-string">接続文字列</h2>
+<h2 id="mysql-connection-string">MySQL Connection String</h2>
 <p>SDI は MySql.Data（Connector/NET）を使用して MySQL に接続します。MySqlConnection の接続文字列を直接入力して接続する方法です。</p>
-<p><img alt="MySQL コネクション：接続文字列" src="../img/connection_mysql_connectionstring.png" /></p>
+<p><img alt="MySQL コネクション：MySQL Connection String" src="../img/connection_mysql_connectionstring.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2947,21 +2947,21 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">接続方法</td>
-<td style="text-align: left;">「接続文字列」を選択します。</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">「MySQL Connection String」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">接続文字列</td>
+<td style="text-align: left;">MySQL Connection String</td>
 <td style="text-align: left;">接続文字列を入力します。入力欄に記入例（<code>Server=mysqlhost; Port=3306;Database=sample;</code>）が表示されます。<br>参考資料：<a href="https://dev.mysql.com/doc/connector-net/en/connector-net-connections-string.html" target="_blank">Creating a Connector/NET Connection String</a></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>ユーザー名とパスワードは接続文字列に含めず、「ユーザーID」「パスワード」に入力してください。SDI は入力した接続文字列の前に、ユーザー名とパスワードを付け加えて接続します。</p>
+<p>ユーザー名とパスワードは接続文字列に含めず、「User ID」「Password」に入力してください。SDI は入力した接続文字列の前に、ユーザー名とパスワードを付け加えて接続します。</p>
 </div>
-<p>「ユーザーID」「パスワード」「既定のスキーマ」「トランザクションを使用」は <a href="#standard">標準（TCP/IP）</a> と同じです。</p>
+<p>「User ID」「Password」「Default Schema」「Enable Transactions」は <a href="#standard">Standard(TCP/IP)</a> と同じです。</p>
 
 
 
