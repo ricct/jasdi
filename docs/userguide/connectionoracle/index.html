@@ -1158,7 +1158,7 @@
   <a href="#basic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Basic
+        基本
       
     </span>
   </a>
@@ -1169,7 +1169,7 @@
   <a href="#odp-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ODP Connection String
+        接続文字列
       
     </span>
   </a>
@@ -1180,10 +1180,60 @@
   <a href="#cloud-wallet" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cloud Wallet
+        クラウドウォレット
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="クラウドウォレット">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wallet-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ウォレットの指定方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-zip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZIP ファイル参照
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-encrypted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SDI に暗号化保存
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        フォルダー参照
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2833,7 +2883,7 @@
   <a href="#basic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Basic
+        基本
       
     </span>
   </a>
@@ -2844,7 +2894,7 @@
   <a href="#odp-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ODP Connection String
+        接続文字列
       
     </span>
   </a>
@@ -2855,10 +2905,60 @@
   <a href="#cloud-wallet" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cloud Wallet
+        クラウドウォレット
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="クラウドウォレット">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wallet-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ウォレットの指定方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-zip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZIP ファイル参照
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-encrypted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SDI に暗号化保存
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        フォルダー参照
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2882,32 +2982,32 @@
 <!-- V26.12 -->
 <h1 id="oracle">Oracle コネクション設定</h1>
 <h2 id="_1">概要</h2>
-<p>Oracle に直接接続するには、<a href="../connection/">コネクション設定</a>でロケーションに「ダイレクト接続」、データタイプに「Oracle」を選択し、「接続」欄を入力します。</p>
-<p>接続方法は「Connection Type」で次の3つから選択します。</p>
+<p>Oracle に直接接続するには、<a href="../connection/">コネクション設定</a>で接続方式に「直接接続」、データベースの種類に「Oracle」を選択し、「接続」欄を入力します。</p>
+<p>「接続方法」で次の3つから選択します。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Connection Type</th>
+<th style="text-align: left;">接続方法</th>
 <th style="text-align: left;">説明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#basic">Basic</a></td>
-<td style="text-align: left;">ホスト名、ポート番号、SID または Service Name を入力して接続します。</td>
+<td style="text-align: left;"><a href="#basic">基本</a></td>
+<td style="text-align: left;">ホスト名、ポート番号、SID またはサービス名 を入力して接続します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#odp-connection-string">ODP Connection String</a></td>
+<td style="text-align: left;"><a href="#odp-connection-string">接続文字列</a></td>
 <td style="text-align: left;">ODP.NET の接続文字列を直接入力して接続します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#cloud-wallet">Cloud Wallet</a></td>
-<td style="text-align: left;">Wallet ファイルを使用して、Oracle Autonomous Database などに接続します。</td>
+<td style="text-align: left;"><a href="#cloud-wallet">クラウドウォレット</a></td>
+<td style="text-align: left;">Oracle Cloud のウォレット（Wallet）を使用して、Oracle Autonomous Database などに接続します。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="basic">Basic</h2>
-<p><img alt="Oracle コネクション：Basic" src="../img/connection_oracle_basic.png" /></p>
+<h2 id="basic">基本</h2>
+<p><img alt="Oracle コネクション：基本" src="../img/connection_oracle_basic.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2919,27 +3019,27 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">User Name</td>
+<td style="text-align: left;">ユーザーID</td>
 <td style="text-align: left;">Oracle にログインするユーザー名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Password</td>
+<td style="text-align: left;">パスワード</td>
 <td style="text-align: left;">Oracle にログインするパスワードを入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Connection Type</td>
-<td style="text-align: left;">「Basic」を選択します。</td>
+<td style="text-align: left;">接続方法</td>
+<td style="text-align: left;">「基本」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">Oracle Host</td>
+<td style="text-align: left;">ホスト</td>
 <td style="text-align: left;">Oracle のホスト名または IP アドレスを入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Oracle Port</td>
+<td style="text-align: left;">ポート番号</td>
 <td style="text-align: left;">Oracle のポート番号を入力します。初期値は 1521 です。</td>
 </tr>
 <tr>
@@ -2949,29 +3049,29 @@
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
-<td style="text-align: left;">Service Name</td>
-<td style="text-align: left;">サービス名で接続する場合は、「Service Name」を選択してサービス名を入力します。</td>
+<td style="text-align: left;">サービス名</td>
+<td style="text-align: left;">サービス名で接続する場合は、「サービス名」を選択してサービス名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
-<td style="text-align: left;">Default Schema</td>
+<td style="text-align: left;">既定のスキーマ</td>
 <td style="text-align: left;">省略可。指定すると、マッピング設定でこのスキーマのテーブルとビューを一覧に表示します。空欄の場合は、アクセスできるすべてのテーブルとビューを表示します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">9</td>
-<td style="text-align: left;">Login Script</td>
+<td style="text-align: left;">ログインスクリプト</td>
 <td style="text-align: left;">省略可。接続するたびに実行する SQL を入力します。複数の SQL は半角セミコロン（;）で区切ります。<br>例：<br><code>ALTER SESSION SET NLS_DATE_FORMAT='YYYY/MM/DD HH24:MI:SS';</code><br><code>ALTER SESSION DISABLE PARALLEL DML;</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">10</td>
-<td style="text-align: left;">Enable Transactions</td>
+<td style="text-align: left;">トランザクションを使用</td>
 <td style="text-align: left;">トランザクション制御を有効にするかを指定します。<br>ON：接続ごとにトランザクションが有効になり、処理は同一トランザクション内で実行されます。<br>OFF：各処理は自動的に確定（オートコミット）されます。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="odp-connection-string">ODP Connection String</h2>
+<h2 id="odp-connection-string">接続文字列</h2>
 <p>SDI は ODP.NET を使用して Oracle に接続します。ODP.NET の接続文字列を直接入力して接続する方法です。</p>
-<p><img alt="Oracle コネクション：ODP Connection String" src="../img/connection_oracle_url.png" /></p>
+<p><img alt="Oracle コネクション：接続文字列" src="../img/connection_oracle_url.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2983,24 +3083,24 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Type</td>
-<td style="text-align: left;">「ODP Connection String」を選択します。</td>
+<td style="text-align: left;">接続方法</td>
+<td style="text-align: left;">「接続文字列」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">ODP Connection String</td>
+<td style="text-align: left;">接続文字列</td>
 <td style="text-align: left;">接続文字列を入力します。入力欄に記入例が表示されます。</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>ユーザー名とパスワードは接続文字列に含めず、「User Name」「Password」に入力してください。</p>
+<p>ユーザー名とパスワードは接続文字列に含めず、「ユーザーID」「パスワード」に入力してください。</p>
 </div>
-<p>「User Name」「Password」「Default Schema」「Login Script」「Enable Transactions」は <a href="#basic">Basic</a> と同じです。</p>
-<h2 id="cloud-wallet">Cloud Wallet</h2>
-<p>Wallet ファイルを使用して接続する方法です。</p>
-<p><img alt="Oracle コネクション：Cloud Wallet" src="../img/connection_oracle_wallet.png" /></p>
+<p>「ユーザーID」「パスワード」「既定のスキーマ」「ログインスクリプト」「トランザクションを使用」は <a href="#basic">基本</a> と同じです。</p>
+<h2 id="cloud-wallet">クラウドウォレット</h2>
+<p>Oracle Cloud からダウンロードしたウォレット（Wallet）を使用して、Oracle Autonomous Database などに接続する方法です。</p>
+<p><img alt="Oracle コネクション：クラウドウォレット" src="../img/connection_oracle_wallet.png" /></p>
 <table>
 <thead>
 <tr>
@@ -3012,22 +3112,79 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Type</td>
-<td style="text-align: left;">「Cloud Wallet」を選択します。</td>
+<td style="text-align: left;">接続方法</td>
+<td style="text-align: left;">「クラウドウォレット」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Wallet File Directory</td>
-<td style="text-align: left;">Wallet ファイルを置いたフォルダーを指定します。ZIP ファイルの場合は展開し、展開先のフォルダーを指定します。「...」でフォルダーを選択できます。</td>
+<td style="text-align: left;">ウォレットの指定方法</td>
+<td style="text-align: left;">ウォレットの渡し方を選択します（下表参照）。新規のコネクションでは「ZIP ファイル参照」が選択されています。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Service</td>
-<td style="text-align: left;"><code>tnsnames.ora</code> に定義されている TNS 名、または接続記述子を入力します。</td>
+<td style="text-align: left;">ウォレット ZIP ファイル／ウォレット ZIP／ウォレットフォルダー</td>
+<td style="text-align: left;">ウォレットを指定します。項目名と入力方法は、「ウォレットの指定方法」によって変わります。</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">サービス名</td>
+<td style="text-align: left;">接続に使うサービス名を選択します。候補は、ウォレットの <code>tnsnames.ora</code> から読み込まれます。候補が1つだけの場合は、自動で選択されます。</td>
 </tr>
 </tbody>
 </table>
-<p>「User Name」「Password」「Default Schema」「Login Script」「Enable Transactions」は <a href="#basic">Basic</a> と同じです。</p>
+<p>「ユーザーID」「パスワード」「既定のスキーマ」「ログインスクリプト」「トランザクションを使用」は <a href="#basic">基本</a> と同じです。</p>
+<h3 id="wallet-source">ウォレットの指定方法</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指定方法</th>
+<th style="text-align: left;">説明</th>
+<th style="text-align: left;">適した使い方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#wallet-zip">ZIP ファイル参照</a></td>
+<td style="text-align: left;">ZIP ファイルの場所を保存し、接続時に読み取ります。展開は不要です。</td>
+<td style="text-align: left;">ウォレットのファイルを1か所で管理する</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#wallet-encrypted">SDI に暗号化保存</a></td>
+<td style="text-align: left;">ZIP ファイルの内容を暗号化して、コネクション設定に保存します。取り込んだ後は、元の ZIP ファイルを参照しません。</td>
+<td style="text-align: left;">実行するマシンにウォレットのファイルを置かない</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#wallet-folder">フォルダー参照</a></td>
+<td style="text-align: left;">ZIP ファイルを展開したフォルダーを参照します。</td>
+<td style="text-align: left;">展開済みのウォレットを使う</td>
+</tr>
+</tbody>
+</table>
+<p>Ver 26.12.17 以前に作成したコネクションは、「フォルダー参照」としてそのまま使えます。</p>
+<h3 id="wallet-zip">ZIP ファイル参照</h3>
+<p>「ウォレット ZIP ファイル」に、Oracle Cloud からダウンロードした ZIP ファイルのパスを指定します。「…」をクリックすると、ファイルを選択できます。続けて「サービス名」を候補から選択します。</p>
+<p>ZIP ファイルは、Studio を使う OS ユーザーと、ワーカーエージェントのサービスアカウントの両方が読み取れる場所に置いてください。クラスタ構成の場合は、すべてのノードから同じパスで読み取れる必要があります。</p>
+<p>ウォレットを更新するときは、同じパスの ZIP ファイルを置き換えます。次の新しい接続から、更新後のウォレットが使われます。</p>
+<h3 id="wallet-encrypted">SDI に暗号化保存</h3>
+<p><img alt="Oracle コネクション：SDI に暗号化保存" src="../img/connection_oracle_wallet_encrypted.png" /></p>
+<ol>
+<li>「ZIP を取り込む…」をクリックし、Oracle Cloud からダウンロードした ZIP ファイルを選択します。取り込むと「登録済み」と表示されます。</li>
+<li>「サービス名」を候補から選択します。</li>
+<li>「保存」をクリックします。</li>
+</ol>
+<p>ウォレットを更新するときは、「差し替え…」で新しい ZIP ファイルを選択し、保存します。新しいウォレットに同じサービス名がある場合は、選択が引き継がれます。ない場合は、選択し直してください。</p>
+<h3 id="wallet-folder">フォルダー参照</h3>
+<p><img alt="Oracle コネクション：フォルダー参照" src="../img/connection_oracle_wallet_folder.png" /></p>
+<p>「ウォレットフォルダー」に、ZIP ファイルを展開したフォルダーを指定します。「…」をクリックすると、フォルダーを選択できます。</p>
+<p>「サービス名」は、候補から選択するほか、直接入力もできます。フォルダーは、Studio を使う OS ユーザーと、ワーカーエージェントのサービスアカウントの両方がアクセスできる場所に置いてください。</p>
+<div class="admonition note">
+<p class="admonition-title">使用できる ZIP ファイル</p>
+<p>「ZIP ファイル参照」と「SDI に暗号化保存」では、Oracle Cloud からダウンロードした ZIP ファイルをそのまま使用してください。ZIP ファイルの直下に <code>cwallet.sso</code> と <code>tnsnames.ora</code> が必要です。フォルダーごと圧縮し直した ZIP ファイルや、<code>tnsnames.ora</code> で外部ファイル（<code>IFILE</code>）を参照している ZIP ファイルは使用できません。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">設定の移行とバックアップ</p>
+<p>「SDI に暗号化保存」のウォレットは、<a href="../settingspackage/#export">設定のエクスポート</a>には含まれません。別の環境に取り込んだ後で、ZIP ファイルを登録し直してください。<a href="../settingspackage/#backup">バックアップ</a>には、暗号化したまま含まれます。</p>
+</div>
 
 
 

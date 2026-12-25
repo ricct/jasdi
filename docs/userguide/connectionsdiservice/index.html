@@ -2839,7 +2839,7 @@
 <h1 id="_1">リモートデータベース コネクション設定</h1>
 <h2 id="_2">概要</h2>
 <p>SDI は、<a href="../../start/aboutsdiwebservice/">SDI Gateway Service</a> を経由して、別のネットワークにあるデータベースに接続できます。</p>
-<p><a href="../connection/">コネクション設定</a>でロケーションに「リモートデータベース( SDI Gateway Service 経由)」を選択し、接続先のデータタイプを選択してから、「接続」欄を入力します。</p>
+<p><a href="../connection/">コネクション設定</a>で接続方式に「リモート DB（SDI Gateway Service 経由）」を選択し、接続先の「データベースの種類」を選択してから、「接続」欄を入力します。</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>先に SDI Gateway Service を設置し、接続文字列を設定しておく必要があります。手順は <a href="../../start/configservice/">SDI Gateway Service 設定</a> を参照してください。</p>
@@ -2857,47 +2857,47 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">ロケーション</td>
-<td style="text-align: left;">「リモートデータベース( SDI Gateway Service 経由)」を選択します。</td>
+<td style="text-align: left;">接続方式</td>
+<td style="text-align: left;">「リモート DB（SDI Gateway Service 経由）」を選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">データタイプ</td>
-<td style="text-align: left;">接続先データベースの種類を、Oracle、SQLServer、MySQL、PostgreSQL から選択します。</td>
+<td style="text-align: left;">データベースの種類</td>
+<td style="text-align: left;">接続先データベースの種類を、Oracle、SQL Server、MySQL、PostgreSQL から選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Endpoint Address</td>
-<td style="text-align: left;">SDI Gateway Service のエンドポイントアドレスを入力します。</td>
+<td style="text-align: left;">エンドポイント URL</td>
+<td style="text-align: left;">SDI Gateway Service のエンドポイント URL を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">User Authentication Method</td>
-<td style="text-align: left;">ユーザー認証の方法を選択します。<br>None：ユーザー認証なし<br>Basic：「userId」と「userPassword」を入力します。<br>UserPsk：「userId」と「userPsk」（事前共有キー）を入力します。</td>
+<td style="text-align: left;">ユーザー認証</td>
+<td style="text-align: left;">ユーザー認証の方法を選択します。<br>None：ユーザー認証なし<br>Basic：「ユーザーID」と「パスワード」を入力します。<br>UserPsk：「ユーザーID」と「ユーザー PSK」（事前共有キー）を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Application Authentication Method</td>
-<td style="text-align: left;">アプリケーション認証の方法を選択します。<br>None：アプリケーション認証なし<br>ApplicationPsk：「ApplicationId」と「ApplicationPsk」（事前共有キー）を入力します。</td>
+<td style="text-align: left;">アプリケーション認証</td>
+<td style="text-align: left;">アプリケーション認証の方法を選択します。<br>None：アプリケーション認証なし<br>ApplicationPsk：「アプリケーションID」と「アプリケーション PSK」（事前共有キー）を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">ConnectionString</td>
+<td style="text-align: left;">接続文字列</td>
 <td style="text-align: left;">SDI Gateway Service 側に設定した接続文字列の名前を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
-<td style="text-align: left;">Network Data Encryption</td>
-<td style="text-align: left;">SDI と SDI Gateway Service の間の通信データを暗号化するかを指定します。<br>Endpoint Address が <code>http</code> の場合のみ有効です。<code>https</code> の場合は SSL/TLS で暗号化されるため、この設定は使われません。</td>
+<td style="text-align: left;">通信データの暗号化</td>
+<td style="text-align: left;">SDI と SDI Gateway Service の間の通信データを暗号化するかを指定します。<br>エンドポイント URL が <code>http</code> の場合のみ有効です。<code>https</code> の場合は SSL/TLS で暗号化されるため、この設定は使われません。</td>
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
-<td style="text-align: left;">Network Data Compression</td>
+<td style="text-align: left;">通信データの圧縮</td>
 <td style="text-align: left;">SDI と SDI Gateway Service の間の通信データを圧縮するかを指定します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">9</td>
-<td style="text-align: left;">Default Schema</td>
+<td style="text-align: left;">既定のスキーマ</td>
 <td style="text-align: left;">省略可。指定すると、マッピング設定でこのスキーマのテーブルとビューを一覧に表示します。空欄の場合は、アクセスできるすべてのテーブルとビューを表示します。</td>
 </tr>
 </tbody>

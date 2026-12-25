@@ -1351,10 +1351,21 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#credential-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        認証情報の入力方法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#filesystem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File System
+        ファイルシステム
       
     </span>
   </a>
@@ -1409,7 +1420,7 @@
   <a href="#gcpcs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        GCP Cloud Storage
+        Google Cloud Storage
       
     </span>
   </a>
@@ -2874,10 +2885,21 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#credential-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        認証情報の入力方法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#filesystem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File System
+        ファイルシステム
       
     </span>
   </a>
@@ -2932,7 +2954,7 @@
   <a href="#gcpcs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        GCP Cloud Storage
+        Google Cloud Storage
       
     </span>
   </a>
@@ -2971,7 +2993,7 @@
 <h1 id="csvexceljsonxml">CSV・Excel・JSON・XML ファイル コネクション設定</h1>
 <h2 id="_1">概要</h2>
 <p>CSV、Excel、JSON、XML ファイルからのデータ取り込みと、これらのファイルへの出力ができます。</p>
-<p><a href="../connection/">コネクション設定</a>でロケーションに「ファイル」を選択し、データタイプでファイル形式を、Storage Type でファイルの保存場所を選択します。</p>
+<p><a href="../connection/">コネクション設定</a>で接続方式に「ファイル」を選択し、「ファイル形式」でファイルの形式を、「ストレージの種類」でファイルの保存場所を選択します。</p>
 <p><img alt="ファイル コネクション：基本設定" src="../img/connection_file_overview.png" /></p>
 <table>
 <thead>
@@ -2984,27 +3006,27 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">データタイプ</td>
-<td style="text-align: left;">ファイル形式を、CSV、Excel、JSON、XML から選択します。</td>
+<td style="text-align: left;">ファイル形式</td>
+<td style="text-align: left;">ファイルの形式を、CSV、Excel、JSON、XML から選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Storage Type</td>
+<td style="text-align: left;">ストレージの種類</td>
 <td style="text-align: left;">ファイルの保存場所を選択します。選択に応じて、下の入力欄が切り替わります。</td>
 </tr>
 </tbody>
 </table>
-<p>Storage Type は次の7つから選択します。</p>
+<p>「ストレージの種類」は次の7つから選択します。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Storage Type</th>
+<th style="text-align: left;">ストレージの種類</th>
 <th style="text-align: left;">説明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#filesystem">File System</a></td>
+<td style="text-align: left;"><a href="#filesystem">ファイルシステム</a></td>
 <td style="text-align: left;">ローカルディスクや共有フォルダー</td>
 </tr>
 <tr>
@@ -3024,8 +3046,8 @@
 <td style="text-align: left;">Oracle Cloud Infrastructure Object Storage</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#gcpcs">GCP Cloud Storage</a></td>
-<td style="text-align: left;">Google Cloud Storage</td>
+<td style="text-align: left;"><a href="#gcpcs">Google Cloud Storage</a></td>
+<td style="text-align: left;">Google Cloud のオブジェクトストレージ</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="#azurebs">Azure Blob Storage</a></td>
@@ -3035,10 +3057,39 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">ファイルの置き場所とアクセス権</p>
-<p>マッピングを実行するのはワーカーエージェント（Windows サービス）です。Studio を使う OS ユーザーとワーカーエージェントのサービスアカウントは、通常異なります。フォルダー、鍵ファイル、認証情報ファイルは、両方のユーザーがアクセスできる場所に置いてください。</p>
+<p>マッピングを実行するのはワーカーエージェント（Windows サービス）です。Studio を使う OS ユーザーとワーカーエージェントのサービスアカウントは、通常異なります。フォルダー、鍵ファイル、認証情報ファイルは、両方のユーザーがアクセスできる場所に置いてください。<br>SFTP、AWS S3、OCI Object Storage、Google Cloud Storage では、鍵や認証情報の内容をコネクション設定に直接入力することもできます（<a href="#credential-input">認証情報の入力方法</a>参照）。この場合、ファイルを置く必要はありません。</p>
 </div>
-<h2 id="filesystem">File System</h2>
-<p><img alt="ファイル コネクション：File System" src="../img/connection_file_filesystem.png" /></p>
+<h2 id="credential-input">認証情報の入力方法</h2>
+<p>SFTP の秘密鍵と、AWS S3、OCI Object Storage、Google Cloud Storage の認証情報は、次のどちらかの方法で指定します。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">入力方法</th>
+<th style="text-align: left;">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ファイルパス</td>
+<td style="text-align: left;">認証情報ファイルの場所を指定します。接続時にファイルを読み取ります。</td>
+</tr>
+<tr>
+<td style="text-align: left;">内容を入力</td>
+<td style="text-align: left;">認証情報ファイルの内容を入力欄に貼り付けます。内容は暗号化してコネクション設定に保存されます。保存した後は、元のファイルを参照しません。</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ver 26.12.17 以前に作成したコネクションは、「ファイルパス」としてそのまま使えます。</li>
+<li>貼り付けた内容は <code>*</code> で隠して表示されます。内容を確認するには「<a href="../connection/#passwordvisibility">パスワード等を表示する</a>」をオンにします。</li>
+<li>入力方法を切り替えて保存すると、使わなくなった方法の入力内容は設定から削除されます。</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">設定の移行とバックアップ</p>
+<p>「内容を入力」で保存した認証情報は、<a href="../settingspackage/#export">設定のエクスポート</a>には含まれません。別の環境に取り込んだ後で、入力し直してください。<a href="../settingspackage/#backup">バックアップ</a>には、暗号化したまま含まれます。</p>
+</div>
+<h2 id="filesystem">ファイルシステム</h2>
+<p><img alt="ファイル コネクション：ファイルシステム" src="../img/connection_file_filesystem.png" /></p>
 <table>
 <thead>
 <tr>
@@ -3050,8 +3101,8 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">File Directory</td>
-<td style="text-align: left;">ファイルを置くフォルダーを入力します。「...」をクリックすると、フォルダーを選択できます。</td>
+<td style="text-align: left;">フォルダーパス</td>
+<td style="text-align: left;">ファイルを置くフォルダーを入力します。「…」をクリックすると、フォルダーを選択できます。</td>
 </tr>
 </tbody>
 </table>
@@ -3068,27 +3119,27 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">User ID</td>
+<td style="text-align: left;">ユーザーID</td>
 <td style="text-align: left;">FTP サーバーにログインするユーザー名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Password</td>
+<td style="text-align: left;">パスワード</td>
 <td style="text-align: left;">FTP サーバーにログインするパスワードを入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">FTP Host</td>
+<td style="text-align: left;">ホスト</td>
 <td style="text-align: left;">FTP サーバーのホスト名または IP アドレスを入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">FTP Port</td>
+<td style="text-align: left;">ポート番号</td>
 <td style="text-align: left;">FTP サーバーのポート番号を入力します。初期値は <code>21</code> です。</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Folder</td>
+<td style="text-align: left;">フォルダー</td>
 <td style="text-align: left;">ファイルを置くフォルダーを入力します。初期値は <code>/</code> です。</td>
 </tr>
 </tbody>
@@ -3110,41 +3161,50 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">User ID</td>
-<td style="text-align: left;">SFTP サーバーにログインするユーザー名を入力します。</td>
-</tr>
-<tr>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Private key file</td>
-<td style="text-align: left;">鍵認証の場合に選択し、秘密鍵ファイルを指定します。「...」をクリックすると、ファイルを選択できます。</td>
-</tr>
-<tr>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">Key PassPhrase</td>
-<td style="text-align: left;">秘密鍵ファイルのパスフレーズを入力します。パスフレーズを設定していない場合は空欄にします。「Private key file」を選択したときに入力できます。</td>
-</tr>
-<tr>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">Password</td>
-<td style="text-align: left;">パスワード認証の場合に選択し、パスワードを入力します。</td>
-</tr>
-<tr>
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">SFTP Host</td>
+<td style="text-align: left;">ホスト</td>
 <td style="text-align: left;">SFTP サーバーのホスト名または IP アドレスを入力します。</td>
 </tr>
 <tr>
-<td style="text-align: left;">6</td>
-<td style="text-align: left;">SFTP Port</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">ポート番号</td>
 <td style="text-align: left;">SFTP サーバーのポート番号を入力します。初期値は <code>22</code> です。</td>
 </tr>
 <tr>
-<td style="text-align: left;">7</td>
-<td style="text-align: left;">Folder</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">フォルダー</td>
 <td style="text-align: left;">ファイルを置くフォルダーを入力します。初期値は <code>.</code>（ログイン時のフォルダー）です。</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">ユーザーID</td>
+<td style="text-align: left;">SFTP サーバーにログインするユーザー名を入力します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">認証方式</td>
+<td style="text-align: left;">「秘密鍵」または「パスワード」を選択します。選択に応じて、下の入力欄が切り替わります。</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">鍵の入力方法</td>
+<td style="text-align: left;">「秘密鍵」の場合に、「ファイルパス」または「内容を入力」を選択します（<a href="#credential-input">認証情報の入力方法</a>参照）。</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">秘密鍵ファイル</td>
+<td style="text-align: left;">「ファイルパス」の場合に、秘密鍵ファイルを指定します。「…」をクリックすると、ファイルを選択できます。</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">秘密鍵のパスフレーズ</td>
+<td style="text-align: left;">秘密鍵のパスフレーズを入力します。パスフレーズを設定していない場合は空欄にします。</td>
 </tr>
 </tbody>
 </table>
+<p>「鍵の入力方法」で「内容を入力」を選択すると、「秘密鍵ファイル」の代わりに「秘密鍵の内容」が表示されます。秘密鍵ファイルをテキストエディターで開き、先頭の <code>-----BEGIN</code> の行から末尾の <code>-----END</code> の行まで、すべて貼り付けてください。</p>
+<p><img alt="ファイル コネクション：SFTP（内容を入力）" src="../img/connection_file_sftp_contents.png" /></p>
+<p>「認証方式」で「パスワード」を選択すると、「パスワード」の入力欄が表示されます。SFTP サーバーにログインするパスワードを入力します。</p>
+<p><img alt="ファイル コネクション：SFTP（パスワード）" src="../img/connection_file_sftp_password.png" /></p>
 <h2 id="awss3">AWS S3</h2>
 <p><img alt="ファイル コネクション：AWS S3" src="../img/connection_file_awss3.png" /></p>
 <table>
@@ -3158,26 +3218,33 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Credentials File</td>
-<td style="text-align: left;">AWS の認証情報ファイル（credentials）を指定します。「...」をクリックすると、ファイルを選択できます。</td>
+<td style="text-align: left;">入力方法</td>
+<td style="text-align: left;">「ファイルパス」または「内容を入力」を選択します（<a href="#credential-input">認証情報の入力方法</a>参照）。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Profile</td>
-<td style="text-align: left;">認証情報ファイルの中で使うプロファイル名を入力します。例：<code>default</code><br>大文字と小文字は区別されます。</td>
+<td style="text-align: left;">認証情報ファイル／認証情報の内容</td>
+<td style="text-align: left;">「ファイルパス」の場合は、AWS の認証情報ファイル（credentials）を指定します。「…」をクリックすると、ファイルを選択できます。<br>「内容を入力」の場合は、認証情報ファイルの内容を貼り付けます。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">BucketName</td>
-<td style="text-align: left;">S3 のバケット名を入力します。</td>
+<td style="text-align: left;">プロファイル</td>
+<td style="text-align: left;">認証情報の中で使うプロファイル名を入力します。例：<code>default</code><br>大文字と小文字は区別されます。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">Folder</td>
+<td style="text-align: left;">バケット名</td>
+<td style="text-align: left;">S3 のバケット名を入力します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">フォルダー</td>
 <td style="text-align: left;">使用するフォルダー（プレフィックス）を入力します。ルートを使う場合は空欄にします。</td>
 </tr>
 </tbody>
 </table>
+<p>「入力方法」で「内容を入力」を選択すると、次の画面になります。</p>
+<p><img alt="ファイル コネクション：AWS S3（内容を入力）" src="../img/connection_file_awss3_contents.png" /></p>
 <p>接続先のリージョンは、プロファイルの <code>region</code> から取得します。プロファイルごとに <code>region</code> を指定してください。</p>
 <p>認証情報ファイルの例：</p>
 <div class="highlight"><pre><span></span><code><span class="k">[default]</span>
@@ -3189,9 +3256,13 @@
 <span class="na">aws_secret_access_key</span><span class="o">=</span><span class="s">je7MtGbClwBF/2Zp9Utk/h3yCo8nvbEXAMPLEKEY</span>
 <span class="na">region</span><span class="o">=</span><span class="s">ap-northeast-1</span>
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">「内容を入力」で使用できるプロファイル</p>
+<p>アクセスキーを使うプロファイルに対応しています。<code>aws_access_key_id</code>、<code>aws_secret_access_key</code>、<code>region</code> が必要です。<code>aws_session_token</code> は省略できます。<br>IAM ロール、IAM Identity Center（SSO）、外部プロセスを使うプロファイルは、「ファイルパス」で指定してください。</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>AWS の既定の場所（ユーザーフォルダー配下の <code>.aws</code>）に置いた認証情報ファイルは、ワーカーエージェントからアクセスできない場合があります。両方のユーザーがアクセスできるフォルダーに置いてください。<br>参考資料：<a href="https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/cli-configure-files.html" target="_blank">AWS CLI の設定ファイルと認証情報ファイル</a></p>
+<p>AWS の既定の場所（ユーザーフォルダー配下の <code>.aws</code>）に置いた認証情報ファイルは、ワーカーエージェントからアクセスできない場合があります。「ファイルパス」の場合は、両方のユーザーがアクセスできるフォルダーに置いてください。<br>参考資料：<a href="https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/cli-configure-files.html" target="_blank">AWS CLI の設定ファイルと認証情報ファイル</a></p>
 </div>
 <h2 id="ocios">OCI Object Storage</h2>
 <p><img alt="ファイル コネクション：OCI Object Storage" src="../img/connection_file_ocios.png" /></p>
@@ -3206,27 +3277,32 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Configuration File</td>
-<td style="text-align: left;">OCI の構成ファイル（config）を指定します。「...」をクリックすると、ファイルを選択できます。</td>
+<td style="text-align: left;">入力方法</td>
+<td style="text-align: left;">「ファイルパス」または「内容を入力」を選択します（<a href="#credential-input">認証情報の入力方法</a>参照）。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Profile</td>
-<td style="text-align: left;">構成ファイルの中で使うプロファイル名を入力します。例：<code>default</code><br>大文字と小文字は区別されます。</td>
+<td style="text-align: left;">設定ファイル</td>
+<td style="text-align: left;">OCI の構成ファイル（config）を指定します。「…」をクリックすると、ファイルを選択できます。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Namespace</td>
-<td style="text-align: left;">Object Storage のネームスペースを入力します。</td>
+<td style="text-align: left;">プロファイル</td>
+<td style="text-align: left;">構成ファイルの中で使うプロファイル名を入力します。例：<code>default</code><br>大文字と小文字は区別されます。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">BucketName</td>
-<td style="text-align: left;">バケット名を入力します。</td>
+<td style="text-align: left;">ネームスペース</td>
+<td style="text-align: left;">Object Storage のネームスペースを入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Folder</td>
+<td style="text-align: left;">バケット名</td>
+<td style="text-align: left;">バケット名を入力します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">フォルダー</td>
 <td style="text-align: left;">使用するフォルダー（プレフィックス）を入力します。ルートを使う場合は空欄にします。</td>
 </tr>
 </tbody>
@@ -3245,12 +3321,32 @@
 <span class="na">region</span><span class="o">=</span><span class="s">ap-tokyo-1</span>
 <span class="na">key_file</span><span class="o">=</span><span class="s">C:\keys\oci\test_2.pem</span>
 </code></pre></div>
+<p>「入力方法」で「内容を入力」を選択すると、「設定ファイル」の代わりに次の2つの入力欄が表示されます。両方とも入力してください。</p>
+<p><img alt="ファイル コネクション：OCI Object Storage（内容を入力）" src="../img/connection_file_ocios_contents.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">設定ファイルの内容</td>
+<td style="text-align: left;">構成ファイル（config）の内容を貼り付けます。使用するプロファイルに <code>tenancy</code>、<code>user</code>、<code>fingerprint</code>、<code>region</code> が必要です。<code>key_file</code> は使われません。</td>
+</tr>
+<tr>
+<td style="text-align: left;">秘密鍵（PEM）</td>
+<td style="text-align: left;">API キーの秘密鍵（PEM 形式）の内容を貼り付けます。秘密鍵にパスフレーズがある場合は、構成ファイルのプロファイルに <code>pass_phrase</code> を指定します。</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>OCI の既定の場所（ユーザーフォルダー配下の <code>.oci</code>）に置いた構成ファイルは、ワーカーエージェントからアクセスできない場合があります。構成ファイルと <code>key_file</code> に指定した秘密鍵は、両方のユーザーがアクセスできるフォルダーに置いてください。<br>参考資料：<a href="https://docs.oracle.com/ja-jp/iaas/Content/API/Concepts/sdkconfig.htm" target="_blank">SDK および CLI の構成ファイル</a></p>
+<p>OCI の既定の場所（ユーザーフォルダー配下の <code>.oci</code>）に置いた構成ファイルは、ワーカーエージェントからアクセスできない場合があります。「ファイルパス」の場合は、構成ファイルと <code>key_file</code> に指定した秘密鍵を、両方のユーザーがアクセスできるフォルダーに置いてください。<br>参考資料：<a href="https://docs.oracle.com/ja-jp/iaas/Content/API/Concepts/sdkconfig.htm" target="_blank">SDK および CLI の構成ファイル</a></p>
 </div>
-<h2 id="gcpcs">GCP Cloud Storage</h2>
-<p><img alt="ファイル コネクション：GCP Cloud Storage" src="../img/connection_file_gcpcs.png" /></p>
+<h2 id="gcpcs">Google Cloud Storage</h2>
+<p><img alt="ファイル コネクション：Google Cloud Storage" src="../img/connection_file_gcpcs.png" /></p>
 <table>
 <thead>
 <tr>
@@ -3262,24 +3358,31 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Configuration File</td>
-<td style="text-align: left;">認証に使うサービスアカウントキー（JSON ファイル）を指定します。「...」をクリックすると、ファイルを選択できます。</td>
+<td style="text-align: left;">入力方法</td>
+<td style="text-align: left;">「ファイルパス」または「内容を入力」を選択します（<a href="#credential-input">認証情報の入力方法</a>参照）。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">BucketName</td>
-<td style="text-align: left;">Cloud Storage のバケット名を入力します。</td>
+<td style="text-align: left;">JSON ファイル／サービスアカウント JSON</td>
+<td style="text-align: left;">「ファイルパス」の場合は、認証に使うサービスアカウントキー（JSON ファイル）を指定します。「…」をクリックすると、ファイルを選択できます。<br>「内容を入力」の場合は、サービスアカウントキーの JSON 全体を貼り付けます。<code>private_key</code> に含まれる <code>\n</code> は、そのまま残してください。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Folder</td>
-<td style="text-align: left;">使用するフォルダー（プレフィックス）を入力します。ルートを使う場合は空欄にします。</td>
+<td style="text-align: left;">バケット名</td>
+<td style="text-align: left;">Cloud Storage のバケット名を入力します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">フォルダー</td>
+<td style="text-align: left;">使用するフォルダー（プレフィックス）を入力します。必須です。ルートを使う場合は <code>/</code> を入力します。</td>
 </tr>
 </tbody>
 </table>
+<p>「入力方法」で「内容を入力」を選択すると、次の画面になります。</p>
+<p><img alt="ファイル コネクション：Google Cloud Storage（内容を入力）" src="../img/connection_file_gcpcs_contents.png" /></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>サービスアカウントキーは、両方のユーザーがアクセスできるフォルダーに置いてください。サービスアカウントには、対象バケットへの適切な権限（Storage オブジェクト閲覧者、Storage オブジェクト管理者など）を付与してください。</p>
+<p>「ファイルパス」の場合、サービスアカウントキーは、両方のユーザーがアクセスできるフォルダーに置いてください。サービスアカウントには、対象バケットへの適切な権限（Storage オブジェクト閲覧者、Storage オブジェクト管理者など）を付与してください。</p>
 </div>
 <h2 id="azurebs">Azure Blob Storage</h2>
 <p><img alt="ファイル コネクション：Azure Blob Storage" src="../img/connection_file_azurebs.png" /></p>
@@ -3294,17 +3397,17 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection String</td>
+<td style="text-align: left;">接続文字列</td>
 <td style="text-align: left;">ストレージアカウントの接続文字列を入力します。<br>例：<code>DefaultEndpointsProtocol=https;AccountName=xxxx;AccountKey=xxxx;EndpointSuffix=core.windows.net</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Container Name</td>
+<td style="text-align: left;">コンテナー名</td>
 <td style="text-align: left;">Blob コンテナー名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Folder</td>
+<td style="text-align: left;">フォルダー</td>
 <td style="text-align: left;">使用するフォルダー（プレフィックス）を入力します。ルートを使う場合は空欄にします。</td>
 </tr>
 </tbody>
