@@ -1348,19 +1348,19 @@
   <a href="#jwt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        JSON Web Token 認証
+        OAuth 2.0
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="JSON Web Token 認証">
+    <nav class="md-nav" aria-label="OAuth 2.0">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#grant-typeclient_credentials" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grant type：client_credentials
+        グラントタイプ：クライアント認証
       
     </span>
   </a>
@@ -1368,10 +1368,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#grant-typepassword" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grant type：password
+        グラントタイプ：パスワード
       
     </span>
   </a>
@@ -1387,7 +1387,7 @@
   <a href="#apikey" class="md-nav__link">
     <span class="md-ellipsis">
       
-        API Key 認証
+        API キー
       
     </span>
   </a>
@@ -2916,19 +2916,19 @@
   <a href="#jwt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        JSON Web Token 認証
+        OAuth 2.0
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="JSON Web Token 認証">
+    <nav class="md-nav" aria-label="OAuth 2.0">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#grant-typeclient_credentials" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grant type：client_credentials
+        グラントタイプ：クライアント認証
       
     </span>
   </a>
@@ -2936,10 +2936,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#grant-typepassword" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grant type：password
+        グラントタイプ：パスワード
       
     </span>
   </a>
@@ -2955,7 +2955,7 @@
   <a href="#apikey" class="md-nav__link">
     <span class="md-ellipsis">
       
-        API Key 認証
+        API キー
       
     </span>
   </a>
@@ -3020,19 +3020,19 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Anonymous</td>
-<td style="text-align: left;">認証なしで接続します。</td>
+<td style="text-align: left;">認証なし</td>
+<td style="text-align: left;">認証情報を送信せずに接続します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#basic">Basic</a></td>
+<td style="text-align: left;"><a href="#basic">Basic 認証</a></td>
 <td style="text-align: left;">ユーザー名とパスワードによる Basic 認証で接続します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#jwt">JSON Web Token</a></td>
+<td style="text-align: left;"><a href="#jwt">OAuth 2.0</a></td>
 <td style="text-align: left;">トークンエンドポイントからアクセストークンを取得し、Bearer トークンとして送信します。</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#apikey">API Key</a></td>
+<td style="text-align: left;"><a href="#apikey">API キー</a></td>
 <td style="text-align: left;">指定したヘッダーに API キーを付けて送信します。</td>
 </tr>
 </tbody>
@@ -3042,7 +3042,7 @@
 <p>Digest 認証は Ver.26.1.2 で廃止しました。</p>
 </div>
 <h2 id="basic-settings">基本設定</h2>
-<p><a href="../connection/">コネクション設定</a>でロケーションに「Web Service/API」を選択します。</p>
+<p><a href="../connection/">コネクション設定</a>で接続方式に「Web サービス / API」を選択します。</p>
 <p><img alt="Web Service/API コネクション：基本設定" src="../img/connection_file_webserviceapi.png" /></p>
 <table>
 <thead>
@@ -3055,18 +3055,18 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">データタイプ</td>
+<td style="text-align: left;">種類</td>
 <td style="text-align: left;">受け取るデータの形式を、CSV、Excel、JSON、XML、OData から選択します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Base URL</td>
+<td style="text-align: left;">ベース URL</td>
 <td style="text-align: left;">すべての相対 URL の基点となる URL を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Authentication</td>
-<td style="text-align: left;">認証方式を選択します。Anonymous 以外を選ぶと、下に認証情報の入力欄が表示されます。</td>
+<td style="text-align: left;">認証方式</td>
+<td style="text-align: left;">認証方式を選択します。「認証なし」以外を選ぶと、下に認証情報の入力欄が表示されます。</td>
 </tr>
 </tbody>
 </table>
@@ -3083,19 +3083,19 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Username</td>
+<td style="text-align: left;">ユーザー名</td>
 <td style="text-align: left;">Basic 認証のユーザー名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Password</td>
+<td style="text-align: left;">パスワード</td>
 <td style="text-align: left;">Basic 認証のパスワードを入力します。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="jwt">JSON Web Token 認証</h2>
-<h3 id="grant-typeclient_credentials">Grant type：client_credentials</h3>
-<p><img alt="Web Service/API コネクション：JSON Web Token（client_credentials）" src="../img/connection_file_webserviceapi_jwt.png" /></p>
+<h2 id="jwt">OAuth 2.0</h2>
+<h3 id="_2">グラントタイプ：クライアント認証</h3>
+<p><img alt="Web Service/API コネクション：OAuth 2.0（クライアント認証）" src="../img/connection_file_webserviceapi_jwt.png" /></p>
 <table>
 <thead>
 <tr>
@@ -3107,34 +3107,34 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Grant type</td>
-<td style="text-align: left;">アクセストークンの取得方法を選択します。<br>client_credentials：Client ID と Client Secret で取得します。<br>password：ユーザー名とパスワードで取得します。</td>
+<td style="text-align: left;">グラントタイプ</td>
+<td style="text-align: left;">アクセストークンの取得方法を選択します。<br>クライアント認証：クライアントID とクライアントシークレットで取得します（<code>client_credentials</code>）。<br>パスワード：ユーザー名とパスワードで取得します（<code>password</code>）。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Scope</td>
+<td style="text-align: left;">スコープ</td>
 <td style="text-align: left;">省略可。接続先 API が要求する scope を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Token Endpoint</td>
+<td style="text-align: left;">トークンエンドポイント</td>
 <td style="text-align: left;">アクセストークンを取得する API の URL を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">Client id</td>
-<td style="text-align: left;">接続先に登録したアプリケーションの Client ID を入力します。</td>
+<td style="text-align: left;">クライアントID</td>
+<td style="text-align: left;">接続先に登録したアプリケーションのクライアントID を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Client secret</td>
-<td style="text-align: left;">Client ID に対応するシークレットを入力します。</td>
+<td style="text-align: left;">クライアントシークレット</td>
+<td style="text-align: left;">クライアントID に対応するシークレットを入力します。</td>
 </tr>
 </tbody>
 </table>
-<h3 id="grant-typepassword">Grant type：password</h3>
-<p>「password」を選択すると、「Username」「Password」の入力欄が表示されます。「Client id」「Client secret」は省略可になります（接続先の仕様によっては必要です）。</p>
-<p><img alt="Web Service/API コネクション：JSON Web Token（password）" src="../img/connection_file_webserviceapi_jwt_password.png" /></p>
+<h3 id="_3">グラントタイプ：パスワード</h3>
+<p>「パスワード」を選択すると、「ユーザー名」「パスワード」の入力欄が表示されます。「クライアントID」「クライアントシークレット」は省略可になります（接続先の仕様によっては必要です）。</p>
+<p><img alt="Web Service/API コネクション：OAuth 2.0（パスワード）" src="../img/connection_file_webserviceapi_jwt_password.png" /></p>
 <table>
 <thead>
 <tr>
@@ -3146,18 +3146,18 @@
 <tbody>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">Username</td>
+<td style="text-align: left;">ユーザー名</td>
 <td style="text-align: left;">トークンを取得するユーザー名を入力します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
-<td style="text-align: left;">Password</td>
+<td style="text-align: left;">パスワード</td>
 <td style="text-align: left;">トークンを取得するパスワードを入力します。</td>
 </tr>
 </tbody>
 </table>
-<h2 id="apikey">API Key 認証</h2>
-<p><img alt="Web Service/API コネクション：API Key 認証" src="../img/connection_file_webserviceapi_apikey.png" /></p>
+<h2 id="apikey">API キー</h2>
+<p><img alt="Web Service/API コネクション：API キー" src="../img/connection_file_webserviceapi_apikey.png" /></p>
 <table>
 <thead>
 <tr>
@@ -3169,18 +3169,18 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">API Key Header Name</td>
+<td style="text-align: left;">ヘッダー名</td>
 <td style="text-align: left;">API キーを入れるリクエストヘッダーの名前を入力します。初期値は <code>x-api-key</code> です。接続先の仕様に合わせて変更してください。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">API Key</td>
+<td style="text-align: left;">API キー</td>
 <td style="text-align: left;">API キーの値を入力します。</td>
 </tr>
 </tbody>
 </table>
 <h2 id="connection-test">接続テスト</h2>
-<p>データタイプが CSV、Excel、JSON、XML のときに「接続テスト」をクリックすると、「API 接続テスト」画面が表示されます。指定した URL に GET リクエストを送り、正常な応答が返るかを確認します。OData の場合は、この画面を表示せずに接続テストを実行します。</p>
+<p>種類が CSV、Excel、JSON、XML のときに「接続テスト」をクリックすると、「API 接続テスト」画面が表示されます。指定した URL に GET リクエストを送り、正常な応答が返るかを確認します。OData の場合は、この画面を表示せずに接続テストを実行します。</p>
 <p><img alt="API 接続テスト" src="../img/connection_webserviceapi_test.png" /></p>
 <table>
 <thead>
@@ -3194,7 +3194,7 @@
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">Health Check URL</td>
-<td style="text-align: left;">GET で確認する URL を入力します。初期値は Base URL です。認証情報はコネクション設定の内容を使用します。</td>
+<td style="text-align: left;">GET で確認する URL を入力します。初期値はベース URL です。認証情報はコネクション設定の内容を使用します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
@@ -3204,7 +3204,7 @@
 <tr>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">Base URL に戻す</td>
-<td style="text-align: left;">Health Check URL を Base URL に戻します。</td>
+<td style="text-align: left;">Health Check URL をベース URL に戻します。</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
@@ -3221,13 +3221,13 @@
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ul>
-<li>Base URL と異なる Health Check URL でテストした場合、その URL はコネクションを保存すると一緒に保存され、次回の初期値になります。</li>
-<li>Anonymous 以外の認証方式では、Health Check URL のスキーム、ホスト名、ポート番号を Base URL と同じにしてください。異なる場合は、認証情報の漏えいを防ぐため送信をブロックします。</li>
+<li>ベース URL と異なる Health Check URL でテストした場合、その URL はコネクションを保存すると一緒に保存され、次回の初期値になります。</li>
+<li>「認証なし」以外の認証方式では、Health Check URL のスキーム、ホスト名、ポート番号をベース URL と同じにしてください。異なる場合は、認証情報の漏えいを防ぐため送信をブロックします。</li>
 <li>URL にユーザー名やパスワードを含めることはできません。</li>
 </ul>
 </div>
 <h2 id="headers-cookies-tokens">ヘッダー・Cookie・トークンの扱い</h2>
-<p>Web リクエスト詳細で設定した独自ヘッダーは、GET・POST とページング時のリクエストに送信されます。接続設定で認証を指定している場合は、その認証設定が手動の認証ヘッダーより優先します。Anonymous では、手動指定の <code>Authorization</code> を使用できます。不正なヘッダーはエラーになります。</p>
+<p>Web リクエスト詳細で設定した独自ヘッダーは、GET・POST とページング時のリクエストに送信されます。接続設定で認証を指定している場合は、その認証設定が手動の認証ヘッダーより優先します。「認証なし」では、手動指定の <code>Authorization</code> を使用できます。不正なヘッダーはエラーになります。</p>
 <p>Cookie は同じ API 実行のページ間で保持されます。別の実行や別のコネクションには引き継がれません。</p>
 <p>OAuth トークンは応答の <code>expires_in</code> に従って更新します。JWT の <code>exp</code> も読める場合は早い方の期限を使用し、期限の直前に更新します。どちらからも期限を確認できない場合は、固定時間でキャッシュせず、再取得します。</p>
 <p>Web API の日時による差分取得は、<a href="../mappingsource/#webapiincremental">マッピングソースの差分取得</a>を参照してください。</p>
